@@ -1,0 +1,59 @@
+package exam;
+
+interface Shape {
+    void draw();
+}
+
+class Rectangle implements Shape {
+    public void draw() { System.out.println("Drawing Normal Rectangle"); }
+}
+
+class Square implements Shape {
+    public void draw() { System.out.println("Drawing Normal Square"); }
+}
+
+class RoundedRectangle implements Shape {
+    public void draw() { System.out.println("Drawing Rounded Rectangle"); }
+}
+
+class RoundedSquare implements Shape {
+    public void draw() { System.out.println("Drawing Rounded Square"); }
+}
+
+abstract class AbstractFactory {
+    abstract Shape getShape(String shapeType);
+}
+
+class ShapeFactory extends AbstractFactory {
+    public Shape getShape(String shapeType) {
+        if (shapeType.equalsIgnoreCase("RECTANGLE")) return new Rectangle();
+        if (shapeType.equalsIgnoreCase("SQUARE")) return new Square();
+        return null;
+    }
+}
+
+class RoundedShapeFactory extends AbstractFactory {
+    public Shape getShape(String shapeType) {
+        if (shapeType.equalsIgnoreCase("RECTANGLE")) return new RoundedRectangle();
+        if (shapeType.equalsIgnoreCase("SQUARE")) return new RoundedSquare();
+        return null;
+    }
+}
+
+class FactoryProducer {
+    public static AbstractFactory getFactory(boolean rounded) {
+        return rounded ? new RoundedShapeFactory() : new ShapeFactory();
+    }
+}
+
+public class AbstractFactoryPatternDemo {
+    public static void main(String[] args) {
+        AbstractFactory shapeFactory = FactoryProducer.getFactory(false);
+        shapeFactory.getShape("RECTANGLE").draw();
+        shapeFactory.getShape("SQUARE").draw();
+
+        AbstractFactory roundedFactory = FactoryProducer.getFactory(true);
+        roundedFactory.getShape("RECTANGLE").draw();
+        roundedFactory.getShape("SQUARE").draw();
+    }
+}
